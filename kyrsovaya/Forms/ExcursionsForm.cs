@@ -22,6 +22,7 @@ namespace kyrsovaya.Forms
         {
             InitializeComponent();
             Ui.Apply(this);
+            panelTop.BackColor = Color.White;
             SetupPermissions();
             LoadFilters();
             LoadData();
@@ -29,11 +30,13 @@ namespace kyrsovaya.Forms
 
         private void SetupPermissions()
         {
-            // Присоединиться к экскурсии могут все, кроме гида (гида назначает научный сотрудник)
-            btnBook.Visible = !_isGuide;
-            btnCancelBooking.Visible = !_isGuide;
+            bool isVisitor = !_canManage && !_isGuide;
 
-            // Кнопки управления для научного сотрудника / администратора
+            // Кнопки записи — только для посетителей
+            btnBook.Visible = isVisitor;
+            btnCancelBooking.Visible = isVisitor;
+
+            // Кнопки управления — только для научного сотрудника и администратора
             btnAdd.Visible = _canManage;
             btnEdit.Visible = _canManage;
             btnOpen.Visible = _canManage;
@@ -42,15 +45,13 @@ namespace kyrsovaya.Forms
             btnDelete.Visible = _canManage;
             btnExport.Visible = _canManage;
 
-            // Гид смотрит назначенные ему экскурсии и список участников
+            // Просмотр участников — научным сотрудникам, админам и гиду
             btnParticipants.Visible = _canManage || _isGuide;
             if (_isGuide)
             {
                 Text = "Мои экскурсии (назначенные гиду)";
                 btnParticipants.Location = new Point(15, 12);
             }
-
-            panelBottom.Height = _canManage ? 104 : 60;
         }
 
         private void LoadFilters()
@@ -58,7 +59,7 @@ namespace kyrsovaya.Forms
             cmbFilter.Items.Add("Все");
             cmbFilter.Items.Add("Открытые");
             cmbFilter.Items.Add("Закрытые");
-            if (!_isGuide)
+            if (!_canManage && !_isGuide)
             {
                 cmbFilter.Items.Add("Мои записи");
             }
@@ -66,12 +67,27 @@ namespace kyrsovaya.Forms
             _filtersReady = true;
         }
 
-        private void LoadData()
+        private void LoadData(int? selectId = null)
         {
             int filterMode = cmbFilter.SelectedIndex < 0 ? 0 : cmbFilter.SelectedIndex;
             grid.DataSource = _repo.GetAll(txtSearch.Text.Trim(), filterMode, Session.CurrentUser.Id, _isGuide);
             SetupColumns();
             labelCount.Text = "Найдено: " + grid.Rows.Count;
+
+            if (selectId != null) SelectRowById(selectId.Value);
+        }
+
+        private void SelectRowById(int id)
+        {
+            foreach (DataGridViewRow row in grid.Rows)
+            {
+                if ((int)row.Cells["Id"].Value == id)
+                {
+                    row.Selected = true;
+                    grid.CurrentCell = row.Cells["Title"];
+                    return;
+                }
+            }
         }
 
         private void SetupColumns()
@@ -86,7 +102,10 @@ namespace kyrsovaya.Forms
             grid.Columns["ZoneName"].HeaderText = "Участок";
             grid.Columns["ExcursionDate"].HeaderText = "Дата и время";
             grid.Columns["ExcursionDate"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
+
             grid.Columns["GuideName"].HeaderText = "Гид";
+            grid.Columns["GuideName"].Visible = !_isGuide;
+
             grid.Columns["BookedCount"].HeaderText = "Записано";
             grid.Columns["BookedCount"].FillWeight = 55;
             grid.Columns["MaxParticipants"].HeaderText = "Мест";
@@ -95,7 +114,7 @@ namespace kyrsovaya.Forms
             grid.Columns["StatusText"].FillWeight = 65;
 
             grid.Columns["MyBooking"].HeaderText = "Моя запись";
-            grid.Columns["MyBooking"].Visible = !_isGuide;
+            grid.Columns["MyBooking"].Visible = !_canManage && !_isGuide;
             grid.Columns["MyBooking"].FillWeight = 80;
 
             grid.Columns["Description"].HeaderText = "Описание";
@@ -151,7 +170,7 @@ namespace kyrsovaya.Forms
                 return;
             }
 
-            LoadData();
+            LoadData(id.Value);
             Ui.Info("Вы успешно присоединились к экскурсии!");
         }
 
@@ -175,7 +194,7 @@ namespace kyrsovaya.Forms
             if (!Ui.Confirm("Отменить запись на экскурсию «" + title + "»?")) return;
 
             _repo.CancelBooking(id.Value, Session.CurrentUser.Id);
-            LoadData();
+            LoadData(id.Value);
             Ui.Info("Запись отменена.");
         }
 
@@ -200,7 +219,7 @@ namespace kyrsovaya.Forms
 
             using (var form = new ExcursionEditForm(id))
             {
-                if (form.ShowDialog(this) == DialogResult.OK) LoadData();
+                if (form.ShowDialog(this) == DialogResult.OK) LoadData(id.Value);
             }
         }
 
@@ -237,7 +256,7 @@ namespace kyrsovaya.Forms
             if (!Ui.Confirm(question)) return;
 
             _repo.SetOpen(id.Value, open);
-            LoadData();
+            LoadData(id.Value);
         }
 
         private void btnAssignGuide_Click(object sender, EventArgs e)
@@ -254,7 +273,7 @@ namespace kyrsovaya.Forms
 
             using (var form = new AssignGuideForm(id.Value, title, guideId))
             {
-                if (form.ShowDialog(this) == DialogResult.OK) LoadData();
+                if (form.ShowDialog(this) == DialogResult.OK) LoadData(id.Value);
             }
         }
 
@@ -281,7 +300,7 @@ namespace kyrsovaya.Forms
             {
                 form.ShowDialog(this);
             }
-            LoadData();
+            LoadData(id.Value);
         }
 
         private void btnDelete_Click(object sender, EventArgs e)

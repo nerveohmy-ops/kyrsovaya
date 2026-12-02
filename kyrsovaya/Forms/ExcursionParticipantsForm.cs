@@ -1,6 +1,8 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 using kyrsovaya.Data;
+using kyrsovaya.Models;
 using kyrsovaya.Services;
 
 namespace kyrsovaya.Forms
@@ -18,8 +20,16 @@ namespace kyrsovaya.Forms
         {
             InitializeComponent();
             Ui.Apply(this);
+            panelTop.BackColor = Color.White;
             _excursionId = excursionId;
             _maxParticipants = maxParticipants;
+
+            // Снимать участников с записи может только научный сотрудник или администратор
+            if (!Session.CurrentUser.CanEditData)
+            {
+                btnRemove.Visible = false;
+                btnExport.Location = new Point(15, 12);
+            }
 
             labelHeader.Text = "Экскурсия: " + title;
             LoadData();

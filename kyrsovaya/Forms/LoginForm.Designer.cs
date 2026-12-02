@@ -21,6 +21,7 @@ namespace kyrsovaya.Forms
             this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.panelCard = new System.Windows.Forms.Panel();
+            this.panelAccent = new System.Windows.Forms.Panel();
             this.labelTitle = new System.Windows.Forms.Label();
             this.labelSubtitle = new System.Windows.Forms.Label();
             this.labelLogin = new System.Windows.Forms.Label();
@@ -43,6 +44,7 @@ namespace kyrsovaya.Forms
             //
             // panelCard
             //
+            this.panelCard.Controls.Add(this.panelAccent);
             this.panelCard.Controls.Add(this.labelTitle);
             this.panelCard.Controls.Add(this.labelSubtitle);
             this.panelCard.Controls.Add(this.labelLogin);
@@ -58,10 +60,16 @@ namespace kyrsovaya.Forms
             this.panelCard.Name = "panelCard";
             this.panelCard.Size = new System.Drawing.Size(400, 440);
             //
+            // panelAccent
+            //
+            this.panelAccent.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelAccent.Name = "panelAccent";
+            this.panelAccent.Size = new System.Drawing.Size(400, 6);
+            //
             // labelTitle
             //
             this.labelTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.labelTitle.Location = new System.Drawing.Point(20, 20);
+            this.labelTitle.Location = new System.Drawing.Point(20, 22);
             this.labelTitle.Name = "labelTitle";
             this.labelTitle.Size = new System.Drawing.Size(360, 36);
             this.labelTitle.Text = "GRINPICH NATION";
@@ -174,6 +182,7 @@ namespace kyrsovaya.Forms
         private System.Windows.Forms.ErrorProvider errorProvider;
         private System.Windows.Forms.ToolTip toolTip;
         private System.Windows.Forms.Panel panelCard;
+        private System.Windows.Forms.Panel panelAccent;
         private System.Windows.Forms.Label labelTitle;
         private System.Windows.Forms.Label labelSubtitle;
         private System.Windows.Forms.Label labelLogin;

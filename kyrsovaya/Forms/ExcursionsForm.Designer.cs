@@ -49,9 +49,10 @@ namespace kyrsovaya.Forms
             this.panelTop.Controls.Add(this.labelFilter);
             this.panelTop.Controls.Add(this.cmbFilter);
             this.panelTop.Controls.Add(this.btnReset);
+            this.panelTop.Controls.Add(this.labelCount);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1100, 70);
+            this.panelTop.Size = new System.Drawing.Size(1120, 70);
             //
             // search
             //
@@ -84,6 +85,14 @@ namespace kyrsovaya.Forms
             this.btnReset.Text = "Сбросить";
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             //
+            // labelCount
+            //
+            this.labelCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelCount.Location = new System.Drawing.Point(950, 35);
+            this.labelCount.Name = "labelCount";
+            this.labelCount.Size = new System.Drawing.Size(155, 22);
+            this.labelCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            //
             // grid
             //
             this.grid.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -103,80 +112,74 @@ namespace kyrsovaya.Forms
             this.panelBottom.Controls.Add(this.btnParticipants);
             this.panelBottom.Controls.Add(this.btnDelete);
             this.panelBottom.Controls.Add(this.btnExport);
-            this.panelBottom.Controls.Add(this.labelCount);
             this.panelBottom.Controls.Add(this.btnBack);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelBottom.Name = "panelBottom";
-            this.panelBottom.Size = new System.Drawing.Size(1100, 104);
+            this.panelBottom.Size = new System.Drawing.Size(1120, 60);
             //
-            // Кнопки для всех авторизованных пользователей
+            // Кнопки для посетителей
             //
             this.btnBook.Location = new System.Drawing.Point(15, 12);
             this.btnBook.Name = "btnBook";
-            this.btnBook.Size = new System.Drawing.Size(150, 36);
+            this.btnBook.Size = new System.Drawing.Size(145, 36);
             this.btnBook.Text = "Присоединиться";
             this.btnBook.Click += new System.EventHandler(this.btnBook_Click);
-            this.btnCancelBooking.Location = new System.Drawing.Point(175, 12);
+            this.btnCancelBooking.Location = new System.Drawing.Point(170, 12);
             this.btnCancelBooking.Name = "btnCancelBooking";
-            this.btnCancelBooking.Size = new System.Drawing.Size(160, 36);
+            this.btnCancelBooking.Size = new System.Drawing.Size(155, 36);
             this.btnCancelBooking.Tag = "danger";
             this.btnCancelBooking.Text = "Отменить запись";
             this.btnCancelBooking.Click += new System.EventHandler(this.btnCancelBooking_Click);
             //
-            // Кнопки для научного сотрудника
+            // Кнопки для научного сотрудника и администратора (один ряд)
             //
-            this.btnAdd.Location = new System.Drawing.Point(15, 56);
+            this.btnAdd.Location = new System.Drawing.Point(15, 12);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(98, 36);
+            this.btnAdd.Size = new System.Drawing.Size(96, 36);
             this.btnAdd.Text = "Добавить";
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            this.btnEdit.Location = new System.Drawing.Point(121, 56);
+            this.btnEdit.Location = new System.Drawing.Point(118, 12);
             this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(98, 36);
+            this.btnEdit.Size = new System.Drawing.Size(96, 36);
             this.btnEdit.Text = "Изменить";
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
-            this.btnOpen.Location = new System.Drawing.Point(227, 56);
+            this.btnOpen.Location = new System.Drawing.Point(221, 12);
             this.btnOpen.Name = "btnOpen";
-            this.btnOpen.Size = new System.Drawing.Size(90, 36);
+            this.btnOpen.Size = new System.Drawing.Size(88, 36);
             this.btnOpen.Text = "Открыть";
             this.btnOpen.Click += new System.EventHandler(this.btnOpen_Click);
-            this.btnClose.Location = new System.Drawing.Point(325, 56);
+            this.btnClose.Location = new System.Drawing.Point(316, 12);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(90, 36);
+            this.btnClose.Size = new System.Drawing.Size(88, 36);
             this.btnClose.Tag = "danger";
             this.btnClose.Text = "Закрыть";
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            this.btnAssignGuide.Location = new System.Drawing.Point(423, 56);
+            this.btnAssignGuide.Location = new System.Drawing.Point(411, 12);
             this.btnAssignGuide.Name = "btnAssignGuide";
-            this.btnAssignGuide.Size = new System.Drawing.Size(145, 36);
+            this.btnAssignGuide.Size = new System.Drawing.Size(136, 36);
             this.btnAssignGuide.Text = "Назначить гида";
             this.btnAssignGuide.Click += new System.EventHandler(this.btnAssignGuide_Click);
-            this.btnParticipants.Location = new System.Drawing.Point(576, 56);
+            this.btnParticipants.Location = new System.Drawing.Point(554, 12);
             this.btnParticipants.Name = "btnParticipants";
-            this.btnParticipants.Size = new System.Drawing.Size(105, 36);
+            this.btnParticipants.Size = new System.Drawing.Size(100, 36);
             this.btnParticipants.Text = "Участники";
             this.btnParticipants.Click += new System.EventHandler(this.btnParticipants_Click);
-            this.btnDelete.Location = new System.Drawing.Point(689, 56);
+            this.btnDelete.Location = new System.Drawing.Point(661, 12);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(95, 36);
+            this.btnDelete.Size = new System.Drawing.Size(88, 36);
             this.btnDelete.Tag = "danger";
             this.btnDelete.Text = "Удалить";
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            this.btnExport.Location = new System.Drawing.Point(792, 56);
+            this.btnExport.Location = new System.Drawing.Point(756, 12);
             this.btnExport.Name = "btnExport";
-            this.btnExport.Size = new System.Drawing.Size(125, 36);
+            this.btnExport.Size = new System.Drawing.Size(122, 36);
             this.btnExport.Text = "Экспорт в CSV";
             this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
             //
-            // labelCount / btnBack
+            // btnBack
             //
-            this.labelCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.labelCount.Location = new System.Drawing.Point(825, 20);
-            this.labelCount.Name = "labelCount";
-            this.labelCount.Size = new System.Drawing.Size(140, 22);
-            this.labelCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnBack.Location = new System.Drawing.Point(975, 12);
+            this.btnBack.Location = new System.Drawing.Point(995, 12);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(110, 36);
             this.btnBack.Text = "Назад";
@@ -185,11 +188,11 @@ namespace kyrsovaya.Forms
             // ExcursionsForm
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(1100, 580);
+            this.ClientSize = new System.Drawing.Size(1120, 580);
             this.Controls.Add(this.grid);
             this.Controls.Add(this.panelBottom);
             this.Controls.Add(this.panelTop);
-            this.MinimumSize = new System.Drawing.Size(1020, 420);
+            this.MinimumSize = new System.Drawing.Size(1040, 420);
             this.Name = "ExcursionsForm";
             this.Text = "Экскурсии национального парка";
             this.panelTop.ResumeLayout(false);

@@ -36,7 +36,7 @@ namespace kyrsovaya.Forms
 
         private void LoadData()
         {
-            grid.DataSource = _repo.GetAll();
+            grid.DataSource = _isAdmin ? _repo.GetAll() : _repo.GetVisitorsAndGuides();
             grid.Columns["Id"].Visible = false;
             grid.Columns["RoleId"].Visible = false;
             grid.Columns["Login"].HeaderText = "Логин";

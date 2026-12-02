@@ -17,6 +17,7 @@ namespace kyrsovaya.Forms
         private readonly SpeciesRepository _species = new SpeciesRepository();
         private readonly ObservationRepository _observations = new ObservationRepository();
         private readonly ExcursionRepository _excursions = new ExcursionRepository();
+        private readonly ZoneRepository _zones = new ZoneRepository();
         private readonly UserInfo _user = Session.CurrentUser;
 
         private string[] _photos = new string[0];
@@ -27,10 +28,13 @@ namespace kyrsovaya.Forms
             InitializeComponent();
             Ui.Apply(this);
             panelMenu.BackColor = Ui.DarkGreen;
+            panelAccent.BackColor = Ui.Green;
+            panelLine.BackColor = Color.FromArgb(220, 232, 223);
             ApplyRolePermissions();
             ShowWelcome();
             LoadBackground();
             StartSlideshow();
+            CenterCard();
         }
 
         /// <summary>Скрывает пункты меню, которые недоступны роли пользователя.</summary>
@@ -41,6 +45,10 @@ namespace kyrsovaya.Forms
             if (!_user.IsAdmin)
             {
                 btnUsers.Text = "Назначение гидов";
+            }
+            if (_user.IsGuide)
+            {
+                btnExcursions.Text = "Мои экскурсии";
             }
             // Зоны видны всем, но редактировать их может только администратор (проверяется в ZonesForm)
         }
@@ -56,7 +64,9 @@ namespace kyrsovaya.Forms
         {
             labelSpeciesCount.Text = "Видов в базе: " + _species.CountAll();
             labelThreatened.Text = "Под угрозой: " + _species.CountThreatened();
-            labelObservations.Text = "Наблюдений: " + _observations.CountAll();
+            labelObservations.Text = _user.CanEditData
+                ? "Наблюдений: " + _observations.CountAll()
+                : "Участков парка: " + _zones.CountAll();
             labelExcursions.Text = _user.IsGuide
                 ? "Назначено вам экскурсий: " + _excursions.CountForGuide(_user.Id)
                 : "Открытых экскурсий: " + _excursions.CountOpen();
@@ -65,11 +75,23 @@ namespace kyrsovaya.Forms
         private void LoadBackground()
         {
             string path = Path.Combine(Application.StartupPath, "Images", "Fon_menu.jpg");
-            if (File.Exists(path))
+            Image bg = Ui.LoadImage(path);
+            if (bg != null)
             {
-                panelContent.BackgroundImage = Image.FromFile(path);
+                panelContent.BackgroundImage = bg;
                 panelContent.BackgroundImageLayout = ImageLayout.Stretch;
             }
+        }
+
+        private void CenterCard()
+        {
+            panelInfo.Left = Math.Max(20, (panelContent.ClientSize.Width - panelInfo.Width) / 2);
+            panelInfo.Top = Math.Max(20, (panelContent.ClientSize.Height - panelInfo.Height) / 2);
+        }
+
+        private void panelContent_Resize(object sender, EventArgs e)
+        {
+            CenterCard();
         }
 
         // ---------- Слайд-шоу фотографий сотрудников ----------

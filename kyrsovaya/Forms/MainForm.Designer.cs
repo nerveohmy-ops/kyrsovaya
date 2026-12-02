@@ -35,6 +35,8 @@ namespace kyrsovaya.Forms
             this.btnExit = new System.Windows.Forms.Button();
             this.panelContent = new System.Windows.Forms.Panel();
             this.panelInfo = new System.Windows.Forms.Panel();
+            this.panelAccent = new System.Windows.Forms.Panel();
+            this.panelLine = new System.Windows.Forms.Panel();
             this.labelWelcome = new System.Windows.Forms.Label();
             this.labelRole = new System.Windows.Forms.Label();
             this.labelSpeciesCount = new System.Windows.Forms.Label();
@@ -180,10 +182,13 @@ namespace kyrsovaya.Forms
             this.panelContent.Controls.Add(this.panelInfo);
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelContent.Name = "panelContent";
+            this.panelContent.Resize += new System.EventHandler(this.panelContent_Resize);
             //
             // panelInfo (белая карточка поверх фона)
             //
             this.panelInfo.BackColor = System.Drawing.Color.White;
+            this.panelInfo.Controls.Add(this.panelAccent);
+            this.panelInfo.Controls.Add(this.panelLine);
             this.panelInfo.Controls.Add(this.pictureStaff);
             this.panelInfo.Controls.Add(this.labelStaff);
             this.panelInfo.Controls.Add(this.labelExcursions);
@@ -194,21 +199,34 @@ namespace kyrsovaya.Forms
             this.panelInfo.Controls.Add(this.labelWelcome);
             this.panelInfo.Location = new System.Drawing.Point(40, 40);
             this.panelInfo.Name = "panelInfo";
-            this.panelInfo.Size = new System.Drawing.Size(620, 360);
+            this.panelInfo.Size = new System.Drawing.Size(640, 390);
+            //
+            // panelAccent
+            //
+            this.panelAccent.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelAccent.Name = "panelAccent";
+            this.panelAccent.Size = new System.Drawing.Size(640, 6);
+            //
+            // panelLine
+            //
+            this.panelLine.Location = new System.Drawing.Point(22, 102);
+            this.panelLine.Name = "panelLine";
+            this.panelLine.Size = new System.Drawing.Size(295, 2);
             //
             // labelWelcome
             //
             this.labelWelcome.AutoSize = true;
             this.labelWelcome.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.labelWelcome.ForeColor = System.Drawing.Color.FromArgb(28, 70, 42);
-            this.labelWelcome.Location = new System.Drawing.Point(20, 18);
+            this.labelWelcome.Location = new System.Drawing.Point(20, 22);
             this.labelWelcome.Name = "labelWelcome";
             this.labelWelcome.Text = "Добро пожаловать!";
             //
             // labelRole
             //
             this.labelRole.AutoSize = true;
-            this.labelRole.Location = new System.Drawing.Point(22, 60);
+            this.labelRole.ForeColor = System.Drawing.Color.DimGray;
+            this.labelRole.Location = new System.Drawing.Point(22, 66);
             this.labelRole.Name = "labelRole";
             this.labelRole.Text = "Роль";
             //
@@ -216,33 +234,35 @@ namespace kyrsovaya.Forms
             //
             this.labelSpeciesCount.AutoSize = true;
             this.labelSpeciesCount.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.labelSpeciesCount.Location = new System.Drawing.Point(22, 120);
+            this.labelSpeciesCount.Location = new System.Drawing.Point(22, 126);
             this.labelSpeciesCount.Name = "labelSpeciesCount";
             //
             // labelThreatened
             //
             this.labelThreatened.AutoSize = true;
             this.labelThreatened.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.labelThreatened.Location = new System.Drawing.Point(22, 160);
+            this.labelThreatened.Location = new System.Drawing.Point(22, 168);
             this.labelThreatened.Name = "labelThreatened";
             //
             // labelObservations
             //
             this.labelObservations.AutoSize = true;
             this.labelObservations.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.labelObservations.Location = new System.Drawing.Point(22, 200);
+            this.labelObservations.Location = new System.Drawing.Point(22, 210);
             this.labelObservations.Name = "labelObservations";
             //
             // labelExcursions
             //
             this.labelExcursions.AutoSize = true;
             this.labelExcursions.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.labelExcursions.Location = new System.Drawing.Point(22, 240);
+            this.labelExcursions.Location = new System.Drawing.Point(22, 252);
             this.labelExcursions.Name = "labelExcursions";
             //
             // labelStaff
             //
-            this.labelStaff.Location = new System.Drawing.Point(330, 14);
+            this.labelStaff.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.labelStaff.ForeColor = System.Drawing.Color.FromArgb(28, 70, 42);
+            this.labelStaff.Location = new System.Drawing.Point(345, 22);
             this.labelStaff.Name = "labelStaff";
             this.labelStaff.Size = new System.Drawing.Size(270, 24);
             this.labelStaff.Text = "Наши сотрудники";
@@ -251,9 +271,10 @@ namespace kyrsovaya.Forms
             // pictureStaff
             //
             this.pictureStaff.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.pictureStaff.Location = new System.Drawing.Point(330, 44);
+            this.pictureStaff.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pictureStaff.Location = new System.Drawing.Point(345, 52);
             this.pictureStaff.Name = "pictureStaff";
-            this.pictureStaff.Size = new System.Drawing.Size(270, 300);
+            this.pictureStaff.Size = new System.Drawing.Size(270, 310);
             this.pictureStaff.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureStaff.TabStop = false;
             //
@@ -299,6 +320,8 @@ namespace kyrsovaya.Forms
         private System.Windows.Forms.Button btnExit;
         private System.Windows.Forms.Panel panelContent;
         private System.Windows.Forms.Panel panelInfo;
+        private System.Windows.Forms.Panel panelAccent;
+        private System.Windows.Forms.Panel panelLine;
         private System.Windows.Forms.Label labelWelcome;
         private System.Windows.Forms.Label labelRole;
         private System.Windows.Forms.Label labelSpeciesCount;

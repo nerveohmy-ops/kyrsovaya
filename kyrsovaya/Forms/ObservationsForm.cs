@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using kyrsovaya.Data;
 using kyrsovaya.Services;
@@ -19,6 +20,7 @@ namespace kyrsovaya.Forms
         {
             InitializeComponent();
             Ui.Apply(this);
+            panelTop.BackColor = Color.White;
             LoadFilters();
             LoadData();
         }

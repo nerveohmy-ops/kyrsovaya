@@ -1,5 +1,6 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using System.Windows.Forms;
 
 namespace kyrsovaya.Services
@@ -13,9 +14,11 @@ namespace kyrsovaya.Services
         public const string AppTitle = "GRINPICH NATION — учёт редких видов";
 
         public static readonly Color Green = Color.FromArgb(46, 110, 66);
+        public static readonly Color GreenHover = Color.FromArgb(58, 132, 81);
         public static readonly Color DarkGreen = Color.FromArgb(28, 70, 42);
         public static readonly Color LightBack = Color.FromArgb(242, 247, 243);
         public static readonly Color Red = Color.FromArgb(176, 58, 46);
+        public static readonly Color RedHover = Color.FromArgb(200, 72, 58);
 
         private static readonly Image EyeOpenIcon = CreateEyeIcon(false);
         private static readonly Image EyeClosedIcon = CreateEyeIcon(true);
@@ -27,6 +30,16 @@ namespace kyrsovaya.Services
             form.BackColor = LightBack;
             form.StartPosition = FormStartPosition.CenterScreen;
             StyleChildren(form);
+        }
+
+        /// <summary>Загружает изображение в память без блокировки файла на диске.</summary>
+        public static Image LoadImage(string path)
+        {
+            if (!File.Exists(path)) return null;
+            using (var original = Image.FromFile(path))
+            {
+                return new Bitmap(original);
+            }
         }
 
         private static void StyleChildren(Control parent)
@@ -55,9 +68,12 @@ namespace kyrsovaya.Services
             {
                 case "danger":
                     button.BackColor = Red;
+                    button.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                    button.FlatAppearance.MouseOverBackColor = RedHover;
                     break;
                 case "menu":
                     button.BackColor = DarkGreen;
+                    button.Font = new Font("Segoe UI", 10.5F);
                     button.TextAlign = ContentAlignment.MiddleLeft;
                     button.Padding = new Padding(15, 0, 0, 0);
                     button.FlatAppearance.MouseOverBackColor = Green;
@@ -71,6 +87,8 @@ namespace kyrsovaya.Services
                     break;
                 default:
                     button.BackColor = Green;
+                    button.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                    button.FlatAppearance.MouseOverBackColor = GreenHover;
                     break;
             }
         }
@@ -125,6 +143,8 @@ namespace kyrsovaya.Services
         {
             grid.BackgroundColor = Color.White;
             grid.BorderStyle = BorderStyle.None;
+            grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grid.GridColor = Color.FromArgb(230, 238, 232);
             grid.ReadOnly = true;
             grid.AllowUserToAddRows = false;
             grid.AllowUserToDeleteRows = false;
@@ -134,13 +154,16 @@ namespace kyrsovaya.Services
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grid.EnableHeadersVisualStyles = false;
+            grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             grid.ColumnHeadersDefaultCellStyle.BackColor = Green;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
             grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            grid.ColumnHeadersHeight = 34;
-            grid.RowTemplate.Height = 28;
-            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(180, 215, 190);
+            grid.ColumnHeadersHeight = 38;
+            grid.RowTemplate.Height = 32;
+            grid.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(195, 224, 203);
             grid.DefaultCellStyle.SelectionForeColor = Color.Black;
             grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 250, 247);
         }

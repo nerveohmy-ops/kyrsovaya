@@ -42,5 +42,10 @@ namespace kyrsovaya.Data
         {
             Db.Execute("DELETE FROM Zones WHERE Id = @id", Db.Param("@id", id));
         }
+
+        public int CountAll()
+        {
+            return (int)Db.Scalar("SELECT COUNT(*) FROM Zones");
+        }
     }
 }

@@ -21,18 +21,23 @@ namespace kyrsovaya.Forms
         {
             InitializeComponent();
             Ui.Apply(this);
+            panelTop.BackColor = Color.White;
             SetupPermissions();
             LoadFilters();
             LoadData();
         }
 
-        // Посетитель может только смотреть
+        // Посетитель и гид могут только смотреть
         private void SetupPermissions()
         {
             bool canEdit = Session.CurrentUser.CanEditData;
             btnAdd.Visible = canEdit;
             btnEdit.Visible = canEdit;
             btnDelete.Visible = canEdit;
+            if (!canEdit)
+            {
+                btnExport.Location = new Point(15, 12);
+            }
         }
 
         private void LoadFilters()

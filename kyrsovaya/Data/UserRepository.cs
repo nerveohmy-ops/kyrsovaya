@@ -113,6 +113,16 @@ namespace kyrsovaya.Data
                 "FROM Users u JOIN Roles r ON r.Id = u.RoleId ORDER BY u.LastName, u.FirstName");
         }
 
+        /// <summary>Посетители и гиды (для назначения гидов научным сотрудником).</summary>
+        public DataTable GetVisitorsAndGuides()
+        {
+            return Db.Query(
+                "SELECT u.Id, u.Login, u.LastName + N' ' + u.FirstName AS FullName, u.Email, u.Phone, " +
+                "u.RoleId, r.Name AS RoleName " +
+                "FROM Users u JOIN Roles r ON r.Id = u.RoleId " +
+                "WHERE u.RoleId IN (3, 4) ORDER BY u.RoleId DESC, u.LastName, u.FirstName");
+        }
+
         public DataTable GetRoles(bool onlyGuideAndVisitor = false)
         {
             if (onlyGuideAndVisitor)

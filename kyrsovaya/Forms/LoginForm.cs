@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 using kyrsovaya.Data;
 using kyrsovaya.Models;
@@ -19,6 +20,7 @@ namespace kyrsovaya.Forms
             Ui.Apply(this);
             Ui.SetupPasswordEye(btnEyePassword, txtPassword, toolTip);
             panelCard.BackColor = System.Drawing.Color.White;
+            panelAccent.BackColor = Ui.Green;
             labelTitle.ForeColor = Ui.DarkGreen;
             LoadBackground();
         }
@@ -26,9 +28,10 @@ namespace kyrsovaya.Forms
         private void LoadBackground()
         {
             string path = System.IO.Path.Combine(Application.StartupPath, "Images", "Fon_menu.jpg");
-            if (System.IO.File.Exists(path))
+            Image bg = Ui.LoadImage(path);
+            if (bg != null)
             {
-                BackgroundImage = System.Drawing.Image.FromFile(path);
+                BackgroundImage = bg;
                 BackgroundImageLayout = ImageLayout.Stretch;
             }
         }
