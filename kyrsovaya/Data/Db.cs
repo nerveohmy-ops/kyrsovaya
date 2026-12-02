@@ -76,6 +76,16 @@ namespace kyrsovaya.Data
                         ExecuteBatches(conn, script.Substring(index));
                     }
                 }
+                else
+                {
+                    // Открытые экскурсии с прошедшими датами переносим вперёд от сегодняшнего дня
+                    ExecuteBatches(conn,
+                        "UPDATE Excursions " +
+                        "SET ExcursionDate = DATEADD(DAY, 3 + (Id % 12) * 3, " +
+                        "    DATEADD(MINUTE, DATEPART(HOUR, ExcursionDate) * 60 + DATEPART(MINUTE, ExcursionDate), " +
+                        "    CAST(CAST(GETDATE() AS DATE) AS DATETIME2))) " +
+                        "WHERE IsOpen = 1 AND ExcursionDate < GETDATE();");
+                }
             }
         }
 
