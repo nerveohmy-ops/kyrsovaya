@@ -79,12 +79,20 @@ namespace kyrsovaya.Data
                 else
                 {
                     // Открытые экскурсии с прошедшими датами переносим вперёд от сегодняшнего дня
+                    // и привязываем часть экскурсий к гидам, если база осталась от старой версии
                     ExecuteBatches(conn,
                         "UPDATE Excursions " +
                         "SET ExcursionDate = DATEADD(DAY, 3 + (Id % 12) * 3, " +
                         "    DATEADD(MINUTE, DATEPART(HOUR, ExcursionDate) * 60 + DATEPART(MINUTE, ExcursionDate), " +
                         "    CAST(CAST(GETDATE() AS DATE) AS DATETIME2))) " +
-                        "WHERE IsOpen = 1 AND ExcursionDate < GETDATE();");
+                        "WHERE IsOpen = 1 AND ExcursionDate < GETDATE();\n" +
+                        "IF NOT EXISTS (SELECT 1 FROM Excursions e JOIN Users u ON u.Id = e.GuideId WHERE u.RoleId = 4) " +
+                        "BEGIN " +
+                        "    UPDATE Excursions SET GuideId = (SELECT TOP 1 Id FROM Users WHERE Login = N'guide1') " +
+                        "        WHERE Id IN (1, 3, 6, 9, 13) AND EXISTS (SELECT 1 FROM Users WHERE Login = N'guide1'); " +
+                        "    UPDATE Excursions SET GuideId = (SELECT TOP 1 Id FROM Users WHERE Login = N'guide2') " +
+                        "        WHERE Id IN (2, 5, 8, 11) AND EXISTS (SELECT 1 FROM Users WHERE Login = N'guide2'); " +
+                        "END");
                 }
             }
         }
