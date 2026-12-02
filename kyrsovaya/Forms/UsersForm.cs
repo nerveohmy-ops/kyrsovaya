@@ -1,5 +1,4 @@
 using System;
-using System.Data;
 using System.Windows.Forms;
 using kyrsovaya.Data;
 using kyrsovaya.Models;
@@ -8,35 +7,27 @@ using kyrsovaya.Services;
 namespace kyrsovaya.Forms
 {
     /// <summary>
-    /// Управление пользователями: администратор меняет любые роли и удаляет записи,
-    /// научный сотрудник назначает пользователям роль «Гид».
+    /// Управление пользователями (только для администратора): смена роли и удаление.
     /// </summary>
     public partial class UsersForm : Form
     {
         private readonly UserRepository _repo = new UserRepository();
-        private readonly bool _isAdmin = Session.CurrentUser.IsAdmin;
 
         public UsersForm()
         {
             InitializeComponent();
             Ui.Apply(this);
 
-            if (!_isAdmin)
-            {
-                Text = "Назначение гидов";
-                btnDelete.Visible = false;
-            }
-
             cmbRole.DisplayMember = "Name";
             cmbRole.ValueMember = "Id";
-            cmbRole.DataSource = _repo.GetRoles(!_isAdmin);
+            cmbRole.DataSource = _repo.GetRoles();
 
             LoadData();
         }
 
         private void LoadData()
         {
-            grid.DataSource = _isAdmin ? _repo.GetAll() : _repo.GetVisitorsAndGuides();
+            grid.DataSource = _repo.GetAll();
             grid.Columns["Id"].Visible = false;
             grid.Columns["RoleId"].Visible = false;
             grid.Columns["Login"].HeaderText = "Логин";
@@ -59,13 +50,7 @@ namespace kyrsovaya.Forms
         private void grid_SelectionChanged(object sender, EventArgs e)
         {
             if (grid.CurrentRow == null) return;
-            int roleId = (int)grid.CurrentRow.Cells["RoleId"].Value;
-            if (!_isAdmin && (roleId == RoleIds.Admin || roleId == RoleIds.Scientist))
-            {
-                cmbRole.SelectedIndex = -1;
-                return;
-            }
-            cmbRole.SelectedValue = roleId;
+            cmbRole.SelectedValue = (int)grid.CurrentRow.Cells["RoleId"].Value;
         }
 
         private void btnSetRole_Click(object sender, EventArgs e)
@@ -76,19 +61,6 @@ namespace kyrsovaya.Forms
             if (userId == Session.CurrentUser.Id)
             {
                 Ui.Error("Нельзя менять роль самому себе.");
-                return;
-            }
-
-            int currentRoleId = (int)grid.CurrentRow.Cells["RoleId"].Value;
-            if (!_isAdmin && (currentRoleId == RoleIds.Admin || currentRoleId == RoleIds.Scientist))
-            {
-                Ui.Error("Научный сотрудник не может менять роль администратора или другого научного сотрудника.");
-                return;
-            }
-
-            if (cmbRole.SelectedValue == null)
-            {
-                Ui.Info("Выберите роль из списка.");
                 return;
             }
 

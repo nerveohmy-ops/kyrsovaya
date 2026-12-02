@@ -41,11 +41,7 @@ namespace kyrsovaya.Forms
         private void ApplyRolePermissions()
         {
             btnObservations.Visible = _user.CanEditData;
-            btnUsers.Visible = _user.CanEditData;
-            if (!_user.IsAdmin)
-            {
-                btnUsers.Text = "Назначение гидов";
-            }
+            btnUsers.Visible = _user.IsAdmin;
             if (_user.IsGuide)
             {
                 btnExcursions.Text = "Мои экскурсии";
